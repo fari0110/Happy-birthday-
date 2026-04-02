@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Maryam! 🎂</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #ffe6f0;
+      color: #d6336c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      margin: 0;
+      flex-direction: column;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkleStar 2s infinite;
+    }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 0.2; transform: scale(1.5); }
+    }
+
+    #birthday-message {
+      display: none;
+      font-size: 1.6rem;
+      padding: 20px;
+      background: #ffccf2;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      max-width: 600px;
+      line-height: 1.5;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .fade-line {
+      opacity: 0;
+      transition: opacity 1s;
+      margin-bottom: 10px;
+    }
+
+    input[type="password"] {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 2px solid #d6336c;
+      margin-right: 10px;
+      z-index: 2;
+      position: relative;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      background-color: #d6336c;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+      z-index: 2;
+      position: relative;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background-color: #a61d5d;
+    }
+
+    #cake {
+      width: 150px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: gold;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 1.2s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 0.2; transform: scale(1.5); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff3366;
+      opacity: 0.8;
+      animation: rise 5s linear infinite;
+      z-index: 3;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-300px) scale(1.2); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #ff0066;
+      opacity: 0.8;
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Enter the password to see your birthday surprise! 🎉</h1>
+  <input type="password" id="pass" placeholder="MM/DD">
+  <button onclick="checkPassword()">Submit</button>
+
+  <div id="birthday-message">
+    <div class="fade-line">🎂 Happy 17th Birthday, Maryam! 🎂</div>
+    <div class="fade-line">Rooh-Afza 😎💖</div>
+    <div class="fade-line">May your day be as sweet as u are! 💅🏻</div>
+    <div id="cake" class="fade-line">
+      <img src="https://i.imgur.com/2L6Kf2O.png" alt="Birthday Cake with Candles">
+    </div>
+    <div class="fade-line">Happy Birthday! 🎉</div>
+    <div class="fade-line">I wish you so much happiness in your life. I feel so lucky to have you, and I hope today is as amazing and unforgettable as you are.</div>
+    <div class="fade-line">I’m truly grateful for every moment, every laugh, and every memory we share. You inspire me more than you probably realize, and I deeply admire your kindness, your strength, and your beautiful heart.</div>
+    <div class="fade-line">You deserve all the love, happiness, and success this world has to offer—not just today, but every single day. 💖</div>
+    <div class="fade-line">Lots of love, bruh! 🥳🎈</div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <!-- Birthday Music -->
+  <audio id="birthday-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+  <script>
+    function checkPassword() {
+      const password = document.getElementById('pass').value;
+      if (password === "06/05") {
+        document.getElementById('birthday-message').style.display = "block";
+        document.getElementById('birthday-music').play();
+        startConfetti();
+        fadeInLines();
+        sparkleCake();
+        createStars();
+        createHearts();
+      } else {
+        alert("Oops! Wrong password 😅 Try 06/05!");
+      }
+    }
+
+    function startConfetti() {
+      const confettiContainer = document.getElementById('confetti');
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.animationDuration = 2 + Math.random()*3 + 's';
+        confetti.style.width = confetti.style.height = 5 + Math.random()*10 + 'px';
+        confettiContainer.appendChild(confetti);
+      }
+    }
+
+    function fadeInLines() {
+      const lines = document.querySelectorAll('#birthday-message .fade-line');
+      lines.forEach((line, index) => {
+        setTimeout(() => { line.style.opacity = 1;
+          if (index === lines.length - 1) { setTimeout(finalConfetti, 800); }
+        }, index * 800);
+      });
+    }
+
+    function sparkleCake() {
+      const cake = document.getElementById('cake');
+      for (let i = 0; i < 15; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.top = Math.random() * 130 + 'px';
+        sparkle.style.left = Math.random() * 130 + 'px';
+        sparkle.style.animationDelay = Math.random() * 1.5 + 's';
+        cake.appendChild(sparkle);
+      }
+    }
+
+    function finalConfetti() {
+      const confettiContainer = document.getElementById('confetti');
+      for (let i = 0; i < 200; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.width = confetti.style.height = 5 + Math.random()*10 + 'px';
+        confetti.style.animationDuration = 2 + Math.random()*3 + 's';
+        confettiContainer.appendChild(confetti);
+      }
+    }
+
+    function createStars() {
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.top = Math.random() * window.innerHeight + 'px';
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.animationDuration = 1.5 + Math.random() * 1.5 + 's';
+        document.body.appendChild(star);
+      }
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerText = '❤️';
+        heart.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+        heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+</body>
+  </html>
